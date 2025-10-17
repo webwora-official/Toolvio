@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter - Toolvio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tool-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <main class="tool-main">
+        <div class="tool-container">
+            <div class="tool-header">
+                <div class="tool-icon-large">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h1>Unit Converter</h1>
+                <p>Convert between different units of measurement</p>
+            </div>
+
+            <div class="tool-content">
+                <div class="unit-converter">
+                    <div class="converter-tabs">
+                        <button class="tab-btn active" onclick="switchTab('length')">Length</button>
+                        <button class="tab-btn" onclick="switchTab('weight')">Weight</button>
+                        <button class="tab-btn" onclick="switchTab('temperature')">Temperature</button>
+                        <button class="tab-btn" onclick="switchTab('area')">Area</button>
+                        <button class="tab-btn" onclick="switchTab('volume')">Volume</button>
+                    </div>
+
+                    <div class="converter-content">
+                        <div class="converter-section" id="length">
+                            <div class="conversion-row">
+                                <div class="input-group">
+                                    <input type="number" id="lengthFrom" placeholder="Enter value" oninput="convertLength('from')">
+                                    <select id="lengthFromUnit" onchange="convertLength('from')">
+                                        <option value="m">Meters</option>
+                                        <option value="km">Kilometers</option>
+                                        <option value="cm">Centimeters</option>
+                                        <option value="mm">Millimeters</option>
+                                        <option value="ft">Feet</option>
+                                        <option value="in">Inches</option>
+                                        <option value="yd">Yards</option>
+                                        <option value="mi">Miles</option>
+                                    </select>
+                                </div>
+                                <div class="swap-btn" onclick="swapUnits('length')">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="input-group">
+                                    <input type="number" id="lengthTo" placeholder="Result" oninput="convertLength('to')">
+                                    <select id="lengthToUnit" onchange="convertLength('from')">
+                                        <option value="ft">Feet</option>
+                                        <option value="m">Meters</option>
+                                        <option value="km">Kilometers</option>
+                                        <option value="cm">Centimeters</option>
+                                        <option value="mm">Millimeters</option>
+                                        <option value="in">Inches</option>
+                                        <option value="yd">Yards</option>
+                                        <option value="mi">Miles</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="converter-section" id="weight" style="display: none;">
+                            <div class="conversion-row">
+                                <div class="input-group">
+                                    <input type="number" id="weightFrom" placeholder="Enter value" oninput="convertWeight('from')">
+                                    <select id="weightFromUnit" onchange="convertWeight('from')">
+                                        <option value="kg">Kilograms</option>
+                                        <option value="g">Grams</option>
+                                        <option value="lb">Pounds</option>
+                                        <option value="oz">Ounces</option>
+                                        <option value="t">Tonnes</option>
+                                        <option value="st">Stones</option>
+                                    </select>
+                                </div>
+                                <div class="swap-btn" onclick="swapUnits('weight')">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="input-group">
+                                    <input type="number" id="weightTo" placeholder="Result" oninput="convertWeight('to')">
+                                    <select id="weightToUnit" onchange="convertWeight('from')">
+                                        <option value="lb">Pounds</option>
+                                        <option value="kg">Kilograms</option>
+                                        <option value="g">Grams</option>
+                                        <option value="oz">Ounces</option>
+                                        <option value="t">Tonnes</option>
+                                        <option value="st">Stones</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="converter-section" id="temperature" style="display: none;">
+                            <div class="conversion-row">
+                                <div class="input-group">
+                                    <input type="number" id="tempFrom" placeholder="Enter value" oninput="convertTemperature('from')">
+                                    <select id="tempFromUnit" onchange="convertTemperature('from')">
+                                        <option value="c">Celsius</option>
+                                        <option value="f">Fahrenheit</option>
+                                        <option value="k">Kelvin</option>
+                                    </select>
+                                </div>
+                                <div class="swap-btn" onclick="swapUnits('temperature')">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="input-group">
+                                    <input type="number" id="tempTo" placeholder="Result" oninput="convertTemperature('to')">
+                                    <select id="tempToUnit" onchange="convertTemperature('from')">
+                                        <option value="f">Fahrenheit</option>
+                                        <option value="c">Celsius</option>
+                                        <option value="k">Kelvin</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="converter-section" id="area" style="display: none;">
+                            <div class="conversion-row">
+                                <div class="input-group">
+                                    <input type="number" id="areaFrom" placeholder="Enter value" oninput="convertArea('from')">
+                                    <select id="areaFromUnit" onchange="convertArea('from')">
+                                        <option value="m2">Square Meters</option>
+                                        <option value="km2">Square Kilometers</option>
+                                        <option value="cm2">Square Centimeters</option>
+                                        <option value="ft2">Square Feet</option>
+                                        <option value="in2">Square Inches</option>
+                                        <option value="ac">Acres</option>
+                                        <option value="ha">Hectares</option>
+                                    </select>
+                                </div>
+                                <div class="swap-btn" onclick="swapUnits('area')">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="input-group">
+                                    <input type="number" id="areaTo" placeholder="Result" oninput="convertArea('to')">
+                                    <select id="areaToUnit" onchange="convertArea('from')">
+                                        <option value="ft2">Square Feet</option>
+                                        <option value="m2">Square Meters</option>
+                                        <option value="km2">Square Kilometers</option>
+                                        <option value="cm2">Square Centimeters</option>
+                                        <option value="in2">Square Inches</option>
+                                        <option value="ac">Acres</option>
+                                        <option value="ha">Hectares</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="converter-section" id="volume" style="display: none;">
+                            <div class="conversion-row">
+                                <div class="input-group">
+                                    <input type="number" id="volumeFrom" placeholder="Enter value" oninput="convertVolume('from')">
+                                    <select id="volumeFromUnit" onchange="convertVolume('from')">
+                                        <option value="l">Liters</option>
+                                        <option value="ml">Milliliters</option>
+                                        <option value="gal">Gallons (US)</option>
+                                        <option value="qt">Quarts</option>
+                                        <option value="pt">Pints</option>
+                                        <option value="cup">Cups</option>
+                                        <option value="fl_oz">Fluid Ounces</option>
+                                        <option value="m3">Cubic Meters</option>
+                                    </select>
+                                </div>
+                                <div class="swap-btn" onclick="swapUnits('volume')">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="input-group">
+                                    <input type="number" id="volumeTo" placeholder="Result" oninput="convertVolume('to')">
+                                    <select id="volumeToUnit" onchange="convertVolume('from')">
+                                        <option value="gal">Gallons (US)</option>
+                                        <option value="l">Liters</option>
+                                        <option value="ml">Milliliters</option>
+                                        <option value="qt">Quarts</option>
+                                        <option value="pt">Pints</option>
+                                        <option value="cup">Cups</option>
+                                        <option value="fl_oz">Fluid Ounces</option>
+                                        <option value="m3">Cubic Meters</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="unit-converter.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Post Generator - Toolvio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tool-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <main class="tool-main">
+        <div class="tool-container">
+            <div class="tool-header">
+                <div class="tool-icon-large">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <h1>Social Post Generator</h1>
+                <p>Create engaging social media posts with live preview</p>
+            </div>
+
+            <div class="tool-content">
+                <div class="social-mockup">
+                    <div class="platform-tabs">
+                        <button class="tab-btn" data-platform="twitter" onclick="switchPlatform('twitter')">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </button>
+                        <button class="tab-btn active" data-platform="instagram" onclick="switchPlatform('instagram')">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </button>
+                        <button class="tab-btn" data-platform="linkedin" onclick="switchPlatform('linkedin')">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </button>
+                    </div>
+
+                    <div class="mockup-container">
+                        <div class="form-panel">
+                            <div class="input-group">
+                                <label>Username</label>
+                                <input type="text" id="username" value="johndoe" placeholder="Username">
+                            </div>
+                            <div class="input-group">
+                                <label>Location</label>
+                                <input type="text" id="location" value="New York, NY" placeholder="Location">
+                            </div>
+                            <div class="input-group">
+                                <label>Caption</label>
+                                <textarea id="caption" placeholder="Write your post caption..."></textarea>
+                                <div class="char-limit">0/2200</div>
+                            </div>
+                            <div class="stats-row">
+                                <div class="stat-input">
+                                    <label>Likes</label>
+                                    <input type="number" id="likes" value="2847">
+                                </div>
+                                <div class="stat-input">
+                                    <label>Comments</label>
+                                    <input type="number" id="comments" value="156">
+                                </div>
+                                <div class="stat-input">
+                                    <label>Time</label>
+                                    <input type="text" id="time" value="3h">
+                                </div>
+                            </div>
+                            <div class="file-uploads">
+                                <div class="upload-group">
+                                    <label for="profilePic">Profile Picture</label>
+                                    <input type="file" id="profilePic" accept="image/*">
+                                    <span class="file-status">No file chosen</span>
+                                </div>
+                                <div class="upload-group">
+                                    <label for="postImage">Post Image</label>
+                                    <input type="file" id="postImage" accept="image/*">
+                                    <span class="file-status">No file chosen</span>
+                                </div>
+                            </div>
+                            <div class="options">
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label"><input type="checkbox" id="verified" checked> <span class="checkmark"></span> Verified Account</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="darkMode"> <span class="checkmark"></span> Switch Theme</label>
+                                </div>
+                                <button class="hashtag-btn" onclick="openHashtagModal()"><i class="fas fa-hashtag"></i> Add Hashtags</button>
+                            </div>
+                        </div>
+
+                        <div class="preview-panel">
+                            <div class="phone-mockup" id="phoneMockup">
+                                <div class="post-preview instagram-preview" id="instagramPreview">
+                                    <div class="post-header">
+                                        <div class="profile-pic">
+                                            <div class="avatar">J</div>
+                                        </div>
+                                        <div class="user-info">
+                                            <div class="username">
+                                                <span id="previewUsername">johndoe</span>
+                                                <i class="fas fa-check-circle verified" id="verifiedIcon"></i>
+                                            </div>
+                                            <div class="location" id="previewLocation">New York, NY</div>
+                                        </div>
+                                    </div>
+                                    <div class="post-image">
+                                        <div class="image-placeholder" id="imagePreview">
+                                            <i class="fas fa-image"></i>
+                                            <span>Upload an image</span>
+                                        </div>
+                                    </div>
+                                    <div class="post-stats">
+                                        <span id="previewLikes">2,847</span> likes
+                                    </div>
+                                    <div class="post-caption">
+                                        <span class="caption-username" id="captionUsername">johndoe</span>
+                                        <span class="caption-text" id="previewCaption">Living my best life! ✨ #lifestyle #motivation #blessed</span>
+                                    </div>
+                                </div>
+                                <div class="post-preview twitter-preview" id="twitterPreview" style="display: none;">
+                                    <div class="tweet-header">
+                                        <div class="profile-pic">
+                                            <div class="avatar">J</div>
+                                        </div>
+                                        <div class="tweet-info">
+                                            <div class="tweet-username">
+                                                <span class="display-name" id="twitterDisplayName">John Doe</span>
+                                                <i class="fas fa-check-circle verified" id="twitterVerified"></i>
+                                                <span class="handle" id="twitterHandle">@johndoe</span>
+                                                <span class="time" id="twitterTime">2h</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tweet-content" id="twitterContent">What an amazing day! #blessed</div>
+                                    <div class="tweet-image" id="twitterImagePreview" style="display: none;">
+                                        <div class="image-placeholder">
+                                            <i class="fas fa-image"></i>
+                                            <span>Upload an image</span>
+                                        </div>
+                                    </div>
+                                    <div class="tweet-stats">
+                                        <span id="twitterReplies">89 Replies</span>
+                                        <span id="twitterRetweets">567 Reposts</span>
+                                        <span id="twitterLikes">1,234 Likes</span>
+                                        <span id="twitterViews">12.5K Views</span>
+                                    </div>
+                                </div>
+                                <div class="post-preview linkedin-preview" id="linkedinPreview" style="display: none;">
+                                    <div class="linkedin-header">
+                                        <div class="profile-pic">
+                                            <div class="avatar">J</div>
+                                        </div>
+                                        <div class="linkedin-info">
+                                            <div class="linkedin-name"><span id="linkedinName">John Doe</span> <i class="fas fa-check-circle verified" id="linkedinVerified"></i></div>
+                                            <div class="linkedin-title" id="linkedinTitle">Marketing Manager at TechCorp</div>
+                                            <div class="linkedin-time" id="linkedinTime">1st</div>
+                                        </div>
+                                    </div>
+                                    <div class="linkedin-content" id="linkedinContent">Excited to share insights from today's conference on digital transformation. Key takeaways: 1) AI is reshaping industries 2) Remote work is here to stay 3) Continuous learning is essential. What are your thoughts? #DigitalTransformation #AI #FutureOfWork</div>
+                                    <div class="linkedin-image" id="linkedinImagePreview" style="display: none;">
+                                        <div class="image-placeholder">
+                                            <i class="fas fa-image"></i>
+                                            <span>Upload an image</span>
+                                        </div>
+                                    </div>
+                                    <div class="linkedin-stats">
+                                        <span id="linkedinLikes">847 likes</span>
+                                        <span id="linkedinComments">23 comments</span>
+                                        <span id="linkedinReposts">45 reposts</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="download-section">
+                        <button class="download-btn" onclick="downloadPost()"><i class="fas fa-download"></i> Download Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-footer">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Tools
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Hashtag Modal -->
+    <div id="hashtagModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Custom Hashtags</h3>
+                <span class="close" onclick="closeHashtagModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <textarea id="customHashtags" placeholder="Enter hashtags separated by spaces (e.g., #lifestyle #motivation #blessed)"></textarea>
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeHashtagModal()">Cancel</button>
+                    <button class="btn-add" onclick="addCustomHashtags()">Add Hashtags</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="social-post-generator.js"></script>
+</body>
+</html>

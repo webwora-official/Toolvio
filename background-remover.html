@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Remover - Toolvio</title>
+    <link rel="stylesheet" href="tool-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e26a2c;
+            --secondary: #ff8243;
+            --accent: #fda05d;
+            --text: #2d3748;
+            --text-light: #4a5568;
+        }
+    </style>
+</head>
+<body class="tool-main">
+    <div class="tool-container">
+        <div class="tool-header">
+            <div class="tool-icon-large">
+                <i class="fas fa-magic"></i>
+            </div>
+            <h1><i class="fas fa-magic"></i> Background Remover</h1>
+            <p>Remove backgrounds from images using free AI technology</p>
+        </div>
+
+        <div class="tool-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drop your image here or click to browse</h3>
+                    <p>Supports JPG, PNG, WebP formats (Max 2MB)</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <div class="image-comparison">
+                    <div class="image-container">
+                        <h4><i class="fas fa-image"></i> Original</h4>
+                        <img id="originalImage" alt="Original">
+                    </div>
+                    <div class="image-container">
+                        <h4><i class="fas fa-magic"></i> Result</h4>
+                        <img id="resultImage" alt="Result" style="display: none;">
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="processBtn" class="btn-primary">
+                        <i class="fas fa-magic"></i> Remove Background
+                    </button>
+                    <button id="downloadBtn" class="btn-download" style="display: none;">
+                        <i class="fas fa-download"></i> Download PNG
+                    </button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing with AI... Please wait</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const imageInput = document.getElementById('imageInput');
+        const previewSection = document.getElementById('previewSection');
+        const originalImage = document.getElementById('originalImage');
+        const resultImage = document.getElementById('resultImage');
+        const processBtn = document.getElementById('processBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const loading = document.getElementById('loading');
+
+        uploadArea.addEventListener('click', () => imageInput.click());
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) handleFile(files[0]);
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) handleFile(e.target.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please select an image file');
+                return;
+            }
+            
+            if (file.size > 2 * 1024 * 1024) {
+                alert('File size must be less than 2MB');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                originalImage.src = e.target.result;
+                originalImage.onload = () => {
+                    previewSection.style.display = 'block';
+                    downloadBtn.style.display = 'none';
+                    resultImage.style.display = 'none';
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+
+        processBtn.addEventListener('click', async () => {
+            loading.style.display = 'block';
+            processBtn.disabled = true;
+            
+            try {
+                await removeBackgroundFree();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to process image. Please try again.');
+            }
+            
+            loading.style.display = 'none';
+            processBtn.disabled = false;
+        });
+
+        async function removeBackgroundFree() {
+            const formData = new FormData();
+            
+            // Convert image to blob
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = originalImage.naturalWidth;
+            canvas.height = originalImage.naturalHeight;
+            ctx.drawImage(originalImage, 0, 0);
+            
+            canvas.toBlob(async (blob) => {
+                formData.append('image_file', blob);
+                
+                try {
+                    // Using Clipdrop API (free tier available)
+                    const response = await fetch('https://clipdrop-api.co/remove-background/v1', {
+                        method: 'POST',
+                        headers: {
+                            'x-api-key': 'e6ff5504774eea33c09f10154ce44e72aca5da68246a4c3cbdd2814d6c9357117f33935d57737a983f11c6ba8fbf6877' // Get free key from clipdrop.co
+                        },
+                        body: formData
+                    });
+                    
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const url = URL.createObjectURL(blob);
+                        resultImage.src = url;
+                        resultImage.style.display = 'block';
+                        downloadBtn.style.display = 'inline-flex';
+                        downloadBtn.onclick = () => {
+                            const link = document.createElement('a');
+                            link.download = 'background-removed.png';
+                            link.href = url;
+                            link.click();
+                        };
+                    } else {
+                        throw new Error('API request failed');
+                    }
+                } catch (error) {
+                    // Try PhotoRoom API as backup (also has free tier)
+                    try {
+                        const response2 = await fetch('https://sdk.photoroom.com/v1/segment', {
+                            method: 'POST',
+                            headers: {
+                                'x-api-key': 'sk_pr_default_04649e1fffb04c5212c247d2d366dd3ec4999c6e' // Get free key from photoroom.com
+                            },
+                            body: formData
+                        });
+                        
+                        if (response2.ok) {
+                            const blob = await response2.blob();
+                            const url = URL.createObjectURL(blob);
+                            resultImage.src = url;
+                            resultImage.style.display = 'block';
+                            downloadBtn.style.display = 'inline-flex';
+                            downloadBtn.onclick = () => {
+                                const link = document.createElement('a');
+                                link.download = 'background-removed.png';
+                                link.href = url;
+                                link.click();
+                            };
+                        } else {
+                            throw new Error('Backup API also failed');
+                        }
+                    } catch (error2) {
+                        throw error2;
+                    }
+                }
+            }, 'image/png');
+        }
+    </script>
+</body>
+</html>

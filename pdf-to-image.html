@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Image - Toolvio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tool-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+
+    <main class="tool-main">
+        <div class="tool-container">
+            <div class="tool-header">
+                <div class="tool-icon-large">
+                    <i class="fas fa-file-image"></i>
+                </div>
+                <h1>PDF to Image</h1>
+                <p>Convert PDF pages to images</p>
+            </div>
+
+            <div class="tool-content">
+                <div class="pdf-to-image">
+                    <div class="upload-section">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Drop PDF file here or click to select</h3>
+                            <p>Select a PDF file to convert to images</p>
+                            <input type="file" id="fileInput" accept=".pdf" hidden>
+                        </div>
+                    </div>
+
+                    <div class="pdf-preview" id="pdfPreview" style="display: none;">
+                        <div class="preview-header">
+                            <h3>PDF Pages</h3>
+                            <div class="selection-controls">
+                                <button class="select-btn" onclick="selectAllPages()">Select All</button>
+                                <button class="select-btn" onclick="selectNonePages()">Select None</button>
+                                <button class="select-btn" onclick="selectOddPages()">Odd Pages</button>
+                                <button class="select-btn" onclick="selectEvenPages()">Even Pages</button>
+                            </div>
+                        </div>
+                        <div class="format-selector">
+                            <label>Output Format:</label>
+                            <select id="formatSelect">
+                                <option value="png">PNG</option>
+                                <option value="jpeg">JPEG</option>
+                            </select>
+                        </div>
+                        <div class="pages-grid" id="pagesGrid"></div>
+                        <div class="convert-controls">
+                            <button class="convert-btn" id="convertBtn">
+                                <i class="fas fa-image"></i>
+                                Convert Selected Pages
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="result-section" id="resultSection" style="display: none;">
+                        <h3>Converted Images</h3>
+                        <div class="results-grid" id="resultsGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="pdf-to-image.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF - Toolvio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tool-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+
+    <main class="tool-main">
+        <div class="tool-container">
+            <div class="tool-header">
+                <div class="tool-icon-large">
+                    <i class="fas fa-image"></i>
+                </div>
+                <h1>Image to PDF</h1>
+                <p>Convert images to PDF format</p>
+            </div>
+
+            <div class="tool-content">
+                <div class="image-to-pdf">
+                    <div class="upload-section">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Drop images here or click to select</h3>
+                            <p>Select JPG, PNG, or other image files</p>
+                            <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                        </div>
+                    </div>
+
+                    <div class="images-preview" id="imagesPreview" style="display: none;">
+                        <h3>Selected Images</h3>
+                        <div class="images-grid" id="imagesGrid"></div>
+                        <div class="numbering-options">
+                            <label class="numbering-checkbox">
+                                <input type="checkbox" id="addNumbering">
+                                Add page numbers
+                            </label>
+                            <div class="numbering-settings" id="numberingSettings" style="display: none;">
+                                <select id="numberPosition">
+                                    <option value="bottom-right">Bottom Right</option>
+                                    <option value="bottom-center">Bottom Center</option>
+                                    <option value="bottom-left">Bottom Left</option>
+                                    <option value="top-right">Top Right</option>
+                                    <option value="top-center">Top Center</option>
+                                    <option value="top-left">Top Left</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="convert-controls">
+                            <button class="convert-btn" id="convertBtn">
+                                <i class="fas fa-file-pdf"></i>
+                                Convert to PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="result-section" id="resultSection" style="display: none;">
+                        <div class="result-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>PDF Created Successfully!</h3>
+                            <p>Your images have been converted to PDF</p>
+                            <button class="download-btn" id="downloadBtn">
+                                <i class="fas fa-download"></i>
+                                Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="image-to-pdf.js"></script>
+</body>
+</html>

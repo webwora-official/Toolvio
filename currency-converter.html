@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter - Toolvio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tool-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <main class="tool-main">
+        <div class="tool-container">
+            <div class="tool-header">
+                <div class="tool-icon-large">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h1>Currency Converter</h1>
+                <p>Convert between different world currencies with live exchange rates</p>
+            </div>
+
+            <div class="tool-content">
+                <div class="currency-converter">
+                    <div class="converter-content">
+                        <div class="conversion-row">
+                            <div class="input-group">
+                                <label>From</label>
+                                <input type="number" id="fromAmount" placeholder="Enter amount" value="1" oninput="convertCurrency('from')">
+                                <select id="fromCurrency" onchange="convertCurrency('from')">
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="JPY">JPY - Japanese Yen</option>
+                                    <option value="AUD">AUD - Australian Dollar</option>
+                                    <option value="CAD">CAD - Canadian Dollar</option>
+                                    <option value="CHF">CHF - Swiss Franc</option>
+                                    <option value="CNY">CNY - Chinese Yuan</option>
+                                    <option value="INR">INR - Indian Rupee</option>
+                                    <option value="KRW">KRW - South Korean Won</option>
+                                    <option value="MXN">MXN - Mexican Peso</option>
+                                    <option value="BRL">BRL - Brazilian Real</option>
+                                    <option value="RUB">RUB - Russian Ruble</option>
+                                    <option value="ZAR">ZAR - South African Rand</option>
+                                    <option value="SGD">SGD - Singapore Dollar</option>
+                                </select>
+                            </div>
+                            <div class="swap-btn" onclick="swapCurrencies()">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="input-group">
+                                <label>To</label>
+                                <input type="number" id="toAmount" placeholder="Result" oninput="convertCurrency('to')">
+                                <select id="toCurrency" onchange="convertCurrency('from')">
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="JPY">JPY - Japanese Yen</option>
+                                    <option value="AUD">AUD - Australian Dollar</option>
+                                    <option value="CAD">CAD - Canadian Dollar</option>
+                                    <option value="CHF">CHF - Swiss Franc</option>
+                                    <option value="CNY">CNY - Chinese Yuan</option>
+                                    <option value="INR">INR - Indian Rupee</option>
+                                    <option value="KRW">KRW - South Korean Won</option>
+                                    <option value="MXN">MXN - Mexican Peso</option>
+                                    <option value="BRL">BRL - Brazilian Real</option>
+                                    <option value="RUB">RUB - Russian Ruble</option>
+                                    <option value="ZAR">ZAR - South African Rand</option>
+                                    <option value="SGD">SGD - Singapore Dollar</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="exchange-rate-info" id="exchangeRateInfo">
+                            <p>1 USD = 0.85 EUR</p>
+                            <small>Exchange rates are approximate and for reference only</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="currency-converter.js"></script>
+</body>
+</html>
